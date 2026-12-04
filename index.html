@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acervo Pessoal de Livros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="cabecalho">
+    <h1>Acervo</h1>
+    <p id="resumo" class="resumo" aria-live="polite"></p>
+  </header>
+
+  <main>
+    <!-- Busca de livros na API pública (Open Library) -->
+    <section class="secao" aria-labelledby="titulo-busca">
+      <h2 id="titulo-busca">Buscar livro</h2>
+      <form id="formulario-busca" class="busca">
+        <label class="visualmente-oculto" for="campo-busca">Título do livro</label>
+        <input id="campo-busca" type="search" placeholder="Digite um título, ex.: Dom Casmurro" required minlength="2">
+        <button type="submit" class="botao botao-principal">Buscar</button>
+      </form>
+      <p id="mensagem-busca" class="mensagem" aria-live="polite"></p>
+      <ul id="lista-sugestoes" class="sugestoes"></ul>
+    </section>
+
+    <!-- Formulário de cadastro / edição -->
+    <section class="secao" aria-labelledby="titulo-form">
+      <h2 id="titulo-form">Novo livro</h2>
+      <form id="formulario-livro" class="formulario">
+        <div class="campo">
+          <label for="titulo">Título</label>
+          <input id="titulo" type="text" required maxlength="120">
+        </div>
+        <div class="campo">
+          <label for="autor">Autor</label>
+          <input id="autor" type="text" required maxlength="80">
+        </div>
+        <div class="campo campo-curto">
+          <label for="ano">Ano</label>
+          <input id="ano" type="number" required min="1000" max="2100">
+        </div>
+        <div class="campo campo-curto">
+          <label for="status">Status</label>
+          <select id="status" required>
+            <option value="Quero Ler">Quero Ler</option>
+            <option value="Lendo">Lendo</option>
+            <option value="Lido">Lido</option>
+          </select>
+        </div>
+        <div class="acoes-formulario">
+          <button type="submit" id="botao-salvar" class="botao botao-principal">Adicionar livro</button>
+          <button type="button" id="botao-cancelar" class="botao" hidden>Cancelar edição</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lista paginada dos livros cadastrados -->
+    <section class="secao" aria-labelledby="titulo-lista">
+      <h2 id="titulo-lista">Meus livros</h2>
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por status">
+        <button type="button" class="filtro" data-filtro="Todos">Todos</button>
+        <button type="button" class="filtro" data-filtro="Lido">Lidos</button>
+        <button type="button" class="filtro" data-filtro="Lendo">Lendo</button>
+        <button type="button" class="filtro" data-filtro="Quero Ler">Quero ler</button>
+      </div>
+      <div id="lista-livros" class="grade-livros"></div>
+      <nav id="paginacao" class="paginacao" aria-label="Paginação"></nav>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Dados salvos no seu navegador. Capas: Open Library.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
